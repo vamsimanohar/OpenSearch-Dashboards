@@ -1,0 +1,40 @@
+{
+  "compilerOptions": {
+    "baseUrl": "./src/plugins/log_rehydration",
+    "paths": {
+      "opensearch-dashboards": ["./opensearch_dashboards"],
+      "opensearch-dashboards/public": ["src/core/public"],
+      "opensearch-dashboards/server": ["src/core/server"],
+      "plugins/*": ["src/legacy/core_plugins/*/public/"],
+      "test_utils/*": ["src/test_utils/public/*"],
+      "fixtures/*": ["src/fixtures/*"],
+      "@opensearch-project/opensearch": ["node_modules/@opensearch-project/opensearch/api/new"]
+    },
+    "jsx": "react",
+    "strict": true,
+    "incremental": true,
+    "lib": ["esnext", "dom"],
+    "target": "esnext",
+    "module": "commonjs",
+    "allowSyntheticDefaultImports": true,
+    "esModuleInterop": true,
+    "moduleResolution": "node",
+    "resolveJsonModule": true,
+    "forceConsistentCasingInFileNames": true,
+    "noUnusedLocals": true,
+    "downlevelIteration": true,
+    "importHelpers": true,
+    "noImplicitAny": false,
+    "types": ["node", "jest", "react", "@testing-library/jest-dom"]
+  },
+  "include": [
+    "public/**/*.ts",
+    "public/**/*.tsx",
+    "server/**/*.ts",
+    "../../../typings/**/*"
+  ],
+  "exclude": [],
+  "references": [
+    { "path": "../../core/tsconfig.json" }
+  ]
+}
