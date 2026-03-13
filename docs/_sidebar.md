@@ -33,6 +33,12 @@
       - [Build](../src/dev/build/README.md)
       - [I18n](../src/dev/i18n/README.md)
     - plugins
+      - agent_traces
+        - public
+          - application
+            - pages
+              - experiments
+                - [QUERIES](../src/plugins/agent_traces/public/application/pages/experiments/QUERIES.md)
       - [Application_config](../src/plugins/application_config/README.md)
       - [Banner](../src/plugins/banner/README.md)
       - [Bfetch](../src/plugins/bfetch/README.md)

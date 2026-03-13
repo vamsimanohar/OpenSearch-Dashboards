@@ -16,6 +16,7 @@ import {
 } from '../../../opensearch_dashboards_react/public';
 import { DatasetProvider } from './context';
 import { TracesPage } from './pages/traces';
+import { ExperimentsPage } from './pages/experiments';
 import { EditorContextProvider } from './context';
 
 const NOOP_PAGE_CONTEXT_HOOK = (_options?: any): string => '';
@@ -58,6 +59,11 @@ export const renderApp = (
               <services.core.i18n.Context>
                 <AgentTracesPageContextProvider>
                   <Switch>
+                    {/* Experiments routes */}
+                    <Route path="/experiments">
+                      <ExperimentsPage />
+                    </Route>
+
                     {/* View route for saved searches */}
                     <Route path="/view/:id" exact>
                       <TracesPage setHeaderActionMenu={setHeaderActionMenu} />

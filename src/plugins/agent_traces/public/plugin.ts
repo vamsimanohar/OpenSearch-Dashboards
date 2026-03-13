@@ -274,12 +274,49 @@ export class AgentTracesPlugin
     // Register single Agent Traces application
     core.application.register(createAgentTracesApp());
 
-    // Register nav link - single entry
+    // Register Experiments application (standalone, separate from Agent Traces)
+    const EXPERIMENTS_APP_ID = 'agentTracesExperiments';
+    core.application.register({
+      id: EXPERIMENTS_APP_ID,
+      title: 'Experiments',
+      order: 1100,
+      workspaceAvailability: WorkspaceAvailability.insideWorkspace,
+      euiIconType: 'beaker',
+      category: DEFAULT_APP_CATEGORIES.opensearchDashboards,
+      mount: async (params: AppMountParameters) => {
+        if (!this.initializeServices) {
+          throw Error('Agent Traces plugin method initializeServices is undefined');
+        }
+        const { core: coreStart, plugins: pluginsStart } = await this.initializeServices();
+        const { renderExperimentsApp } = await import('./application/experiments_app');
+        const services = buildServices(
+          coreStart,
+          pluginsStart,
+          this.initializerContext,
+          this.tabRegistry,
+          this.queryPanelActionsRegistryService,
+          this.isDatasetManagementEnabled,
+          this.slotRegistryService,
+          this.dataImporterConfig,
+          this.dataSourceEnabled,
+          this.hideLocalCluster,
+          this.dataSourceManagement
+        );
+        return renderExperimentsApp(params, services);
+      },
+    });
+
+    // Register nav links
     const navLinks = [
       {
         id: PLUGIN_ID,
         category: undefined,
         order: 300,
+      },
+      {
+        id: EXPERIMENTS_APP_ID,
+        category: undefined,
+        order: 310,
       },
     ];
 
